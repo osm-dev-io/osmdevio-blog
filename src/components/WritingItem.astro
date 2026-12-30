@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, heroImage } = post.data;
+const { title, description, pubDate, heroImage, thumbnail: customThumbnail } = post.data;
 const href = `/blog/${post.id}/`;
 const thumbnailSize = { width: 288, height: 192 };
 const excerptLimit = 240;
@@ -57,10 +57,14 @@ const excerpt = characters.length > excerptLimit
 	? `${characters.slice(0, excerptLimit).join('').trimEnd()}…`
 	: preview;
 
-const image = heroImage ? undefined : firstImageUrl(body, postUrl);
-const thumbnail = heroImage
-	? (await getImage({ src: heroImage, ...thumbnailSize, fit: 'cover' })).src
-	: image && (image.origin === postUrl.origin ? `${image.pathname}${image.search}${image.hash}` : image.href);
+let thumbnail = customThumbnail;
+if (!thumbnail && heroImage) {
+	thumbnail = (await getImage({ src: heroImage, ...thumbnailSize, fit: 'cover' })).src;
+}
+if (!thumbnail) {
+	const image = firstImageUrl(body, postUrl);
+	thumbnail = image && (image.origin === postUrl.origin ? `${image.pathname}${image.search}${image.hash}` : image.href);
+}
 ---
 
 <a

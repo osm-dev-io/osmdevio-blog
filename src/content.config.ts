@@ -11,7 +11,10 @@ const entry = z.object({
 
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	schema: ({ image }) => entry.extend({ heroImage: image().optional() }),
+	schema: ({ image }) => entry.extend({
+		heroImage: image().optional(),
+		thumbnail: z.string().trim().min(1).optional(),
+	}),
 });
 
 const thoughts = defineCollection({
