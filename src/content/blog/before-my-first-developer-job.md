@@ -1,6 +1,7 @@
 ---
 title: "인턴을 하려다 1년 계약직이 되어버렸다: 입사 전 불안 기록"
 description: "이틀 뒤에 입사를 앞두고 있다. 직무는 풀스택 개발자. 겨우 2학년을 마친 내가 어쩌다가 갑자기 개발자로 취업을 하게 됐을까?"
+thumbnail: "/images/before-my-first-developer-job/inflearn.png"
 pubDate: "2026-02-22T19:49:30+09:00"
 ---
 
