@@ -27,8 +27,8 @@ const writings = (await getCollection('blog'))
 					<h2 id="recent-writings" class="type-section">recent writings</h2>
 					<a href="/blog/" class="type-meta shrink-0 hover:underline">all writings</a>
 				</div>
-				<ul class="flex flex-col gap-2">
-					{writings.map((post) => <li><WritingItem post={post} /></li>)}
+				<ul class="divide-y divide-(--ds-gray-200)">
+					{writings.map((post) => <li class="py-1 first:pt-0 last:pb-0"><WritingItem post={post} /></li>)}
 				</ul>
 			</section>
 		)}

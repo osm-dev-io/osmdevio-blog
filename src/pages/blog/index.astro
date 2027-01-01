@@ -14,8 +14,8 @@ const writings = (await getCollection('blog')).sort(
 		{writings.length === 0 ? (
 			<p class="type-body">No writings yet.</p>
 		) : (
-			<ul class="flex flex-col gap-3">
-				{writings.map((post) => <li><WritingItem post={post} /></li>)}
+			<ul class="divide-y divide-(--ds-gray-200)">
+				{writings.map((post) => <li class="py-1.5 first:pt-0 last:pb-0"><WritingItem post={post} /></li>)}
 			</ul>
 		)}
 	</div>
